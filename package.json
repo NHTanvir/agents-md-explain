@@ -1,0 +1,40 @@
+{
+  "name": "agents-md-explain",
+  "version": "0.1.0",
+  "description": "agents-md-explain is a TypeScript CLI that shows which AGENTS.md, CLAUDE.md and rules files each coding agent loads.",
+  "keywords": [
+    "agents.md",
+    "agents-md",
+    "claude-md",
+    "claude-code",
+    "codex",
+    "copilot-instructions",
+    "gemini-cli",
+    "cursor-rules",
+    "opencode",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": "github:NHTanvir/agents-md-explain",
+  "type": "module",
+  "bin": {
+    "agents-md-explain": "dist/cli.js"
+  },
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

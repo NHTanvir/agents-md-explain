@@ -1,12 +1,15 @@
 import { claude } from "./agents/claude.ts";
 import { codex } from "./agents/codex.ts";
+import { copilot } from "./agents/copilot.ts";
+import { cursor } from "./agents/cursor.ts";
 import { gemini } from "./agents/gemini.ts";
+import { opencode } from "./agents/opencode.ts";
 import { locate } from "./files.ts";
 import type { Agent, Entry } from "./types.ts";
 
 export type { Agent, Entry, Status } from "./types.ts";
 
-export const agents: Agent[] = [claude, codex, gemini];
+export const agents: Agent[] = [claude, codex, copilot, cursor, gemini, opencode];
 
 /** Explain which instruction files one agent loads for a path. */
 export function explain(id: string, path: string, cwd?: string): Entry[] {

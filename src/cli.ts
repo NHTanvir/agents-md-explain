@@ -13,6 +13,7 @@ Show which instruction files each coding agent loads for PATH (default: .)
   --all        every agent
   --cwd DIR    folder the agent starts in (default: PATH)
   --json       print JSON
+  --fail-on S  exit 1 if a file has this status, e.g. truncated
   --help       show this help`;
 
 function main(): number {
@@ -23,6 +24,7 @@ function main(): number {
       all: { type: "boolean" },
       cwd: { type: "string" },
       json: { type: "boolean" },
+      "fail-on": { type: "string" },
       help: { type: "boolean" },
     },
   });
@@ -42,9 +44,13 @@ function main(): number {
     files: explain(id, path, values.cwd).map((item) => ({ ...item, file: relative(root, item.file) })),
   }));
 
+  const failOn = values["fail-on"];
+  if (failOn && failOn !== "truncated" && failOn !== "ignored") throw new Error("--fail-on takes truncated or ignored");
+  const code = report.some(({ files }) => files.some((item) => item.status === failOn)) ? 1 : 0;
+
   if (values.json) {
     console.log(JSON.stringify({ schemaVersion: 1, root, agents: report }, null, 2));
-    return 0;
+    return code;
   }
   for (const { agent, files } of report) {
     const loaded = files.reduce((sum, item) => sum + item.loaded, 0);
@@ -52,7 +58,7 @@ function main(): number {
     if (files.length === 0) console.log("  no instruction files found");
     for (const item of files) console.log(`  ${item.status.padEnd(13)} ${item.file}: ${item.reason}`);
   }
-  return 0;
+  return code;
 }
 
 try {
